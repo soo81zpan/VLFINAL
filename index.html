@@ -7,11 +7,10 @@
 <title>패턴 연결</title>
 
 <style>
-/* =====================================
-   폰트 등록
-===================================== */
+/* ====================================
+   폰트
+==================================== */
 
-/* 기존 타이틀용 폰트 */
 @font-face{
   font-family:"ARCHISCULPTURE";
   src:url("fonts/ARCHISCULPTURE_v375.ttf") format("truetype");
@@ -20,7 +19,6 @@
   font-display:swap;
 }
 
-/* 새로 추가한 본문용 폰트 */
 @font-face{
   font-family:"DesignhouseLight";
   src:url("fonts/designhouseOTFLight.otf") format("opentype");
@@ -50,8 +48,6 @@
     "Apple SD Gothic Neo",
     "Malgun Gothic",
     sans-serif;
-
-  color:#242424;
 }
 
 html,body{
@@ -62,6 +58,7 @@ html,body{
 
 body{
   background:#fff;
+  color:#242424;
   font-family:var(--title-font);
 }
 
@@ -82,9 +79,9 @@ button:disabled{
   display:none!important;
 }
 
-/* =====================================
+/* ====================================
    홈 화면
-===================================== */
+==================================== */
 
 #home{
   position:relative;
@@ -98,8 +95,7 @@ button:disabled{
 
 .home-scene{
   position:absolute;
-  top:0;
-  left:0;
+  inset:0 0 auto 0;
   width:100%;
   height:70%;
   overflow:hidden;
@@ -107,10 +103,9 @@ button:disabled{
   z-index:1;
 }
 
-/* =====================================
-   홈 그래픽
-   회전 + 확대 + 불투명도
-===================================== */
+/* ====================================
+   홈 그래픽 인터랙션
+==================================== */
 
 .motif-wrap{
   position:absolute;
@@ -124,6 +119,7 @@ button:disabled{
 
   opacity:1;
   pointer-events:auto;
+  touch-action:manipulation;
 
   transition:
     transform .28s cubic-bezier(.2,1.1,.35,1),
@@ -138,18 +134,22 @@ button:disabled{
   height:auto;
 
   transform:rotate(var(--angle,0deg));
-  transform-origin:50% 50%;
+  transform-origin:center;
 
   transition:
     transform .16s cubic-bezier(.18,.85,.3,1);
 
   pointer-events:none;
   user-select:none;
+  -webkit-user-select:none;
   -webkit-user-drag:none;
 }
 
+/* 좌우 클릭이 연결된 그래픽 */
+
 .motif-wrap.is-clickable{
   cursor:pointer;
+  -webkit-touch-callout:none;
 }
 
 .motif-wrap.is-clickable:focus-visible{
@@ -157,6 +157,8 @@ button:disabled{
   outline-offset:5px;
   border-radius:8px;
 }
+
+/* 호버 효과 */
 
 @media(hover:hover) and (pointer:fine){
 
@@ -173,9 +175,9 @@ button:disabled{
   }
 }
 
-/* =====================================
-   홈 타이틀 및 버튼
-===================================== */
+/* ====================================
+   홈 타이틀
+==================================== */
 
 .home-menu{
   position:absolute;
@@ -183,15 +185,14 @@ button:disabled{
 
   left:50%;
   bottom:5.5%;
-  transform:translateX(-50%);
 
+  transform:translateX(-50%);
   width:min(92%,520px);
 
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-
   text-align:center;
 }
 
@@ -201,7 +202,6 @@ button:disabled{
   max-width:310px;
   height:auto;
   object-fit:contain;
-
   margin:0 auto 22px;
 
   user-select:none;
@@ -230,8 +230,8 @@ button:disabled{
 
   transition:
     background .18s,
-    transform .18s,
-    color .18s;
+    color .18s,
+    transform .18s;
 }
 
 .home-button:hover{
@@ -249,16 +249,15 @@ button:disabled{
   color:#fff;
 }
 
-/* =====================================
+/* ====================================
    상세 페이지
-===================================== */
+   좌클릭 / 우클릭 공통
+==================================== */
 
 #detail{
   position:relative;
   width:100%;
   height:100dvh;
-  min-height:100dvh;
-
   background:var(--detail-background);
   overflow:auto;
   isolation:isolate;
@@ -284,8 +283,6 @@ button:disabled{
   user-select:none;
   -webkit-user-drag:none;
 }
-
-/* 상세 페이지 뒤로가기 */
 
 .detail-back{
   position:fixed;
@@ -315,9 +312,8 @@ button:disabled{
   backdrop-filter:blur(8px);
 
   transition:
-    background .2s ease,
-    transform .2s ease,
-    border-color .2s ease;
+    background .2s,
+    transform .2s;
 }
 
 .detail-back:hover{
@@ -332,6 +328,7 @@ button:disabled{
 }
 
 .detail-error{
+  max-width:600px;
   padding:30px;
 
   color:#fff;
@@ -342,12 +339,9 @@ button:disabled{
   white-space:pre-line;
 }
 
-/* =====================================
+/* ====================================
    게임 화면
-
-   기본 폰트: DesignhouseLight
-   게임 제목: ARCHISCULPTURE 유지
-===================================== */
+==================================== */
 
 #game{
   display:flex;
@@ -364,8 +358,6 @@ button:disabled{
   font-family:var(--body-font);
 }
 
-/* 상단 영역 */
-
 .game-header{
   flex:none;
   display:flex;
@@ -377,28 +369,17 @@ button:disabled{
 .icon-button{
   width:48px;
   height:48px;
-
   border:0;
   background:transparent;
   color:#222;
-
-  font-family:var(--body-font);
   font-size:28px;
 }
 
 .stage-label{
-  font-family:var(--body-font);
   font-size:19px;
-  font-weight:400;
   letter-spacing:.5px;
   color:#777;
 }
-
-/* =====================================
-   게임 제목
-
-   이 부분만 기존 폰트 유지
-===================================== */
 
 .game-heading{
   flex:none;
@@ -406,66 +387,52 @@ button:disabled{
   margin:2px 0 12px;
 }
 
+/* 게임 타이틀만 기존 폰트 */
+
 .game-heading h2{
   font-family:var(--title-font);
   font-size:45px;
   font-weight:400;
   line-height:1.25;
-
   margin:0 0 6px;
 }
 
-/* 제목 아래 패턴 설명: 새 폰트 */
-
 .game-heading p{
-  font-family:var(--body-font);
   font-size:18px;
   line-height:1.4;
   color:#999;
   margin:0;
 }
 
-/* =====================================
-   점수 · 시간 · 남은 패
-===================================== */
+/* 게임 정보 */
 
 .stats{
   flex:none;
-
   display:flex;
   justify-content:center;
 
   gap:clamp(15px,4vw,50px);
-
   text-align:center;
   margin:8px 0 12px;
 }
 
 .stat small{
   display:block;
-
-  font-family:var(--body-font);
   font-size:17px;
   line-height:1.3;
-
   color:#999;
   margin-bottom:7px;
 }
 
 .stat strong{
   display:block;
-
-  font-family:var(--body-font);
   font-size:25px;
   line-height:1.2;
   font-weight:400;
-
   font-variant-numeric:tabular-nums;
 }
 
-/* =====================================
-   게임판
-===================================== */
+/* 게임판 */
 
 .game-area{
   flex:1;
@@ -495,7 +462,6 @@ button:disabled{
 .tile{
   position:relative;
   display:block;
-
   padding:0;
   border:0;
   background:transparent;
@@ -510,7 +476,6 @@ button:disabled{
   display:block;
   width:100%;
   height:100%;
-
   object-fit:contain;
 
   user-select:none;
@@ -540,13 +505,10 @@ button:disabled{
 
   overflow:visible;
   pointer-events:none;
-
   z-index:5;
 }
 
-/* =====================================
-   게임 하단
-===================================== */
+/* 게임 하단 */
 
 .game-footer{
   flex:none;
@@ -555,12 +517,9 @@ button:disabled{
 
 #message{
   min-height:25px;
-
-  font-family:var(--body-font);
+  color:#888;
   font-size:17px;
   line-height:1.4;
-  color:#888;
-
   margin:7px 0 13px;
 }
 
@@ -594,9 +553,9 @@ button:disabled{
   color:#fff;
 }
 
-/* =====================================
+/* ====================================
    팝업
-===================================== */
+==================================== */
 
 .overlay{
   position:fixed;
@@ -609,13 +568,11 @@ button:disabled{
 
   background:rgba(234,232,233,.94);
   backdrop-filter:blur(9px);
-
   padding:20px;
 }
 
 .dialog{
   width:min(100%,480px);
-
   background:#fff;
   border-radius:18px;
 
@@ -624,8 +581,6 @@ button:disabled{
 
   box-shadow:0 12px 60px #00000010;
 }
-
-/* 팝업 상단 · 제목: 기존 폰트 */
 
 .dialog-kicker{
   font-family:var(--title-font);
@@ -642,17 +597,14 @@ button:disabled{
   margin:15px 0 20px;
 }
 
-/* 게임 방법을 포함한 팝업 본문: 새 폰트 */
-
 .dialog p{
   font-family:var(--body-font);
   font-size:20px;
   line-height:1.9;
-
   color:#666;
+
   white-space:pre-line;
   overflow-wrap:break-word;
-
   margin:0;
 }
 
@@ -663,9 +615,9 @@ button:disabled{
   margin-top:25px;
 }
 
-/* =====================================
+/* ====================================
    모바일
-===================================== */
+==================================== */
 
 @media(max-width:700px){
 
@@ -698,10 +650,8 @@ button:disabled{
   .detail-back{
     top:16px;
     left:16px;
-
     min-width:105px;
     height:44px;
-
     padding:0 13px;
     font-size:16px;
   }
@@ -770,7 +720,6 @@ button:disabled{
 
   .dialog p{
     font-size:17px;
-    line-height:1.85;
   }
 }
 
@@ -793,9 +742,9 @@ button:disabled{
 
 <body>
 
-<!-- =====================================
+<!-- ====================================
    홈 화면
-===================================== -->
+==================================== -->
 
 <section id="home">
 
@@ -830,17 +779,17 @@ button:disabled{
 
     </div>
   </div>
-
 </section>
 
-<!-- =====================================
+<!-- ====================================
    상세 페이지
-===================================== -->
+   좌클릭·우클릭 공통
+==================================== -->
 
 <section
   id="detail"
   hidden
-  aria-label="패턴 상세 설명">
+  aria-label="패턴 상세 페이지">
 
   <button
     class="detail-back"
@@ -867,12 +816,11 @@ button:disabled{
       draggable="false">
 
   </div>
-
 </section>
 
-<!-- =====================================
-   게임 플레이 화면
-===================================== -->
+<!-- ====================================
+   게임 화면
+==================================== -->
 
 <section id="game" hidden>
 
@@ -934,13 +882,9 @@ button:disabled{
 
   </div>
 
-  <div
-    class="game-area"
-    id="gameArea">
+  <div class="game-area" id="gameArea">
 
-    <div
-      class="board"
-      id="board">
+    <div class="board" id="board">
 
       <svg
         id="route"
@@ -949,14 +893,11 @@ button:disabled{
       </svg>
 
     </div>
-
   </div>
 
   <div class="game-footer">
 
-    <p
-      id="message"
-      role="status">
+    <p id="message" role="status">
       같은 디자인의 패 두 개를 연결하세요.
     </p>
 
@@ -977,50 +918,35 @@ button:disabled{
 
       </select>
 
-      <button
-        class="tool"
-        id="hintBtn">
+      <button class="tool" id="hintBtn">
         힌트
       </button>
 
-      <button
-        class="tool"
-        id="shuffleBtn">
+      <button class="tool" id="shuffleBtn">
         패 섞기
       </button>
 
-      <button
-        class="tool"
-        id="pauseBtn">
+      <button class="tool" id="pauseBtn">
         일시정지
       </button>
 
-      <button
-        class="tool"
-        id="soundBtn">
+      <button class="tool" id="soundBtn">
         소리 켜짐
       </button>
 
-      <button
-        class="tool primary"
-        id="restartBtn">
+      <button class="tool primary" id="restartBtn">
         다시 시작
       </button>
 
     </div>
-
   </div>
-
 </section>
 
-<!-- =====================================
-   공통 팝업
-===================================== -->
+<!-- ====================================
+   팝업
+==================================== -->
 
-<div
-  class="overlay"
-  id="overlay"
-  hidden>
+<div class="overlay" id="overlay" hidden>
 
   <div
     class="dialog"
@@ -1052,9 +978,7 @@ button:disabled{
       </button>
 
     </div>
-
   </div>
-
 </div>
 
 <script>
@@ -1062,9 +986,9 @@ button:disabled{
 
 const $=id=>document.getElementById(id);
 
-/* =====================================
-   홈 그래픽 위치
-===================================== */
+/* ====================================
+   홈 그래픽 배치
+==================================== */
 
 const BASE_WIDTH=848;
 const BASE_HEIGHT=490;
@@ -1157,6 +1081,44 @@ const motionTimers=new Set();
 
 let motionRunning=false;
 
+/* ====================================
+   상세 페이지 연결 설정
+
+   LEFT : 좌클릭
+   RIGHT: 우클릭
+==================================== */
+
+const DETAIL_PAGES={
+  1:{
+    left:"images/detail1.jpg",
+    right:"images/right1.jpg"
+  },
+  4:{
+    left:"images/detail2.jpg",
+    right:"images/right2.jpg"
+  },
+  2:{
+    left:"images/detail3.jpg",
+    right:"images/right3.jpg"
+  }
+};
+
+/*
+  이후 다른 그래픽을 연결할 때는
+  위 DETAIL_PAGES에 추가하면 됨.
+
+  예시:
+
+  5:{
+    left:"images/detail4.jpg",
+    right:"images/right4.jpg"
+  }
+*/
+
+/* ====================================
+   홈 이미지 주소
+==================================== */
+
 function homeImagePath(number){
 
   return "images/Home"+
@@ -1164,19 +1126,9 @@ function homeImagePath(number){
     ".png";
 }
 
-/* =====================================
-   상세 페이지 연결
-===================================== */
-
-const DETAIL_PAGES={
-  1:"images/detail1.jpg",
-  4:"images/detail2.jpg",
-  2:"images/detail3.jpg"
-};
-
-/* =====================================
-   홈 호버 해제
-===================================== */
+/* ====================================
+   홈 호버 초기화
+==================================== */
 
 function clearHomeHover(){
 
@@ -1191,20 +1143,25 @@ function clearHomeHover(){
   });
 }
 
-/* =====================================
+/* ====================================
    상세 페이지 열기
-===================================== */
+==================================== */
 
-function openDetail(number){
+function openDetail(number,clickType="left"){
 
-  const path=DETAIL_PAGES[number];
+  const page=DETAIL_PAGES[number];
 
-  if(!path)return;
+  if(!page)return;
+
+  const imagePath=page[clickType];
+
+  if(!imagePath)return;
 
   clearHomeHover();
   stopHomeMotion();
 
   $("overlay").hidden=true;
+
   $("home").hidden=true;
   $("game").hidden=true;
   $("detail").hidden=false;
@@ -1217,15 +1174,27 @@ function openDetail(number){
   ).forEach(el=>el.remove());
 
   image.style.display="block";
-  image.alt="패턴 "+number+"번 상세 설명";
-  image.src=path;
+
+  image.alt=
+    "패턴 "+number+"번 "+
+    (clickType==="right"
+      ?"우클릭 상세 페이지"
+      :"상세 설명");
+
+  /*
+    이전 페이지 이미지와
+    새 이미지가 달라질 때
+    정상적으로 다시 로딩
+  */
+
+  image.src=imagePath;
 
   $("detail").scrollTop=0;
 }
 
-/* =====================================
-   상세 페이지 → 홈
-===================================== */
+/* ====================================
+   상세 페이지 닫기
+==================================== */
 
 function closeDetail(){
 
@@ -1239,7 +1208,9 @@ function closeDetail(){
 
 $("detailBackBtn").onclick=closeDetail;
 
-/* 상세 이미지 로딩 오류 */
+/* ====================================
+   상세 이미지 오류
+==================================== */
 
 $("detailImage").addEventListener(
   "error",
@@ -1257,18 +1228,19 @@ $("detailImage").addEventListener(
     const error=document.createElement("p");
 
     error.className="detail-error";
+
     error.textContent=
-      "상세 이미지를 불러오지 못했습니다.\n"+
+      "아직 해당 상세 이미지가 등록되지 않았습니다.\n"+
       image.getAttribute("src")+
-      " 파일을 확인해 주세요.";
+      "\n\n이미지를 GitHub의 images 폴더에 업로드해 주세요.";
 
     content.appendChild(error);
   }
 );
 
-/* =====================================
+/* ====================================
    홈 그래픽 생성
-===================================== */
+==================================== */
 
 function buildHome(){
 
@@ -1315,6 +1287,8 @@ function buildHome(){
       String(i%8)
     );
 
+    /* 이미지 생성 */
+
     const image=document.createElement("img");
 
     image.className="motif";
@@ -1335,15 +1309,15 @@ function buildHome(){
       );
     };
 
-    /* 마우스 호버 */
+    /* ================================
+       호버 효과
+    ================================ */
 
     wrapper.addEventListener(
       "pointerenter",
       event=>{
 
-        if(
-          event.pointerType==="touch"
-        )return;
+        if(event.pointerType==="touch")return;
 
         clearHomeHover();
 
@@ -1366,7 +1340,9 @@ function buildHome(){
       }
     );
 
-    /* 상세 페이지 클릭 */
+    /* ================================
+       좌클릭 / 우클릭
+    ================================ */
 
     if(DETAIL_PAGES[number]){
 
@@ -1382,15 +1358,127 @@ function buildHome(){
 
       wrapper.setAttribute(
         "aria-label",
-        "패턴 "+number+"번 상세 설명 보기"
+        "패턴 "+number+
+        "번 상세 페이지. 좌클릭은 패턴 설명, 우클릭은 다른 상세 페이지"
+      );
+
+      /*
+        터치 기기에서 길게 누르면
+        우클릭 효과를 제공
+      */
+
+      let longPressTimer=null;
+      let longPressed=false;
+      let touchStartX=0;
+      let touchStartY=0;
+
+      function cancelLongPress(){
+        if(longPressTimer!==null){
+          clearTimeout(longPressTimer);
+          longPressTimer=null;
+        }
+      }
+
+      wrapper.addEventListener(
+        "pointerdown",
+        event=>{
+
+          if(event.pointerType!=="touch")return;
+
+          cancelLongPress();
+          longPressed=false;
+
+          touchStartX=event.clientX;
+          touchStartY=event.clientY;
+
+          longPressTimer=setTimeout(()=>{
+
+            longPressTimer=null;
+            longPressed=true;
+
+            openDetail(number,"right");
+
+          },600);
+        }
       );
 
       wrapper.addEventListener(
-        "click",
-        ()=>{
-          openDetail(number);
+        "pointermove",
+        event=>{
+
+          if(
+            event.pointerType!=="touch"||
+            longPressTimer===null
+          )return;
+
+          const moved=Math.hypot(
+            event.clientX-touchStartX,
+            event.clientY-touchStartY
+          );
+
+          if(moved>12){
+            cancelLongPress();
+          }
         }
       );
+
+      wrapper.addEventListener(
+        "pointerup",
+        cancelLongPress
+      );
+
+      wrapper.addEventListener(
+        "pointercancel",
+        cancelLongPress
+      );
+
+      /*
+        일반 좌클릭
+      */
+
+      wrapper.addEventListener(
+        "click",
+        event=>{
+
+          if(longPressed){
+            event.preventDefault();
+            event.stopPropagation();
+            longPressed=false;
+            return;
+          }
+
+          openDetail(number,"left");
+        }
+      );
+
+      /*
+        마우스 우클릭
+
+        그래픽에서만 브라우저
+        기본 메뉴를 막음
+      */
+
+      wrapper.addEventListener(
+        "contextmenu",
+        event=>{
+
+          event.preventDefault();
+
+          cancelLongPress();
+
+          if(longPressed){
+            longPressed=false;
+            return;
+          }
+
+          openDetail(number,"right");
+        }
+      );
+
+      /*
+        키보드 접근:
+        Enter / Space -> 좌클릭 페이지
+      */
 
       wrapper.addEventListener(
         "keydown",
@@ -1400,8 +1488,9 @@ function buildHome(){
             event.key==="Enter"||
             event.key===" "
           ){
+
             event.preventDefault();
-            openDetail(number);
+            openDetail(number,"left");
           }
         }
       );
@@ -1420,9 +1509,9 @@ function buildHome(){
   );
 }
 
-/* =====================================
+/* ====================================
    홈 그래픽 독립 회전
-===================================== */
+==================================== */
 
 function stopHomeMotion(){
 
@@ -1451,9 +1540,7 @@ function scheduleMotion(image){
       image.parentElement.style.display==="none"
     )return;
 
-    const angles=[
-      90,180,270,360
-    ];
+    const angles=[90,180,270,360];
 
     const angle=angles[
       Math.floor(Math.random()*angles.length)
@@ -1489,9 +1576,9 @@ function startHomeMotion(){
   homeNodes.forEach(scheduleMotion);
 }
 
-/* =====================================
-   타이틀 이미지 로딩 실패 대비
-===================================== */
+/* ====================================
+   홈 타이틀 예비 표시
+==================================== */
 
 $("homeTitleImage").onerror=()=>{
 
@@ -1502,19 +1589,19 @@ $("homeTitleImage").onerror=()=>{
   const fallback=document.createElement("h1");
 
   fallback.textContent="패턴 연결";
+
   fallback.style.margin="0 0 22px";
   fallback.style.fontSize="45px";
   fallback.style.fontWeight="400";
 
   image.parentElement.insertBefore(
-    fallback,
-    image
+    fallback,image
   );
 };
 
-/* =====================================
+/* ====================================
    게임 설정
-===================================== */
+==================================== */
 
 const LEVELS={
   easy:{rows:4,cols:6,time:360},
@@ -1548,9 +1635,9 @@ let audioContext=null;
 
 let tileRatio=184/223;
 
-/* =====================================
-   게임 이미지 경로
-===================================== */
+/* ====================================
+   게임 이미지
+==================================== */
 
 function imagePath(number){
 
@@ -1569,9 +1656,9 @@ function groupForStage(number){
   );
 }
 
-/* =====================================
+/* ====================================
    공통 함수
-===================================== */
+==================================== */
 
 function formatTime(value){
 
@@ -1614,9 +1701,9 @@ function message(text){
   $("message").textContent=text;
 }
 
-/* =====================================
+/* ====================================
    화면 전환
-===================================== */
+==================================== */
 
 function openHome(){
 
@@ -1648,15 +1735,14 @@ function openGame(){
   $("game").hidden=false;
 
   stage=1;
-
   newGame();
 
   requestAnimationFrame(fitBoard);
 }
 
-/* =====================================
+/* ====================================
    효과음
-===================================== */
+==================================== */
 
 function playSound(type){
 
@@ -1725,9 +1811,10 @@ function playSound(type){
   }
 }
 
-/* =====================================
-   최대 두 번 꺾는 연결 경로
-===================================== */
+/* ====================================
+   연결 경로 탐색
+   최대 2회 꺾기
+==================================== */
 
 function findPath(a,b){
 
@@ -1757,7 +1844,6 @@ function findPath(a,b){
 
   const sr=ar+1;
   const sc=ac+1;
-
   const tr=br+1;
   const tc=bc+1;
 
@@ -1851,9 +1937,9 @@ function findPath(a,b){
   return null;
 }
 
-/* =====================================
+/* ====================================
    연결 가능한 패 탐색
-===================================== */
+==================================== */
 
 function findPair(){
 
@@ -1861,11 +1947,7 @@ function findPair(){
 
     if(board[a]===null)continue;
 
-    for(
-      let b=a+1;
-      b<board.length;
-      b++
-    ){
+    for(let b=a+1;b<board.length;b++){
 
       if(
         board[a]===board[b]&&
@@ -1879,9 +1961,9 @@ function findPair(){
   return null;
 }
 
-/* =====================================
+/* ====================================
    게임판 생성
-===================================== */
+==================================== */
 
 function generateBoard(
   group,
@@ -1903,16 +1985,11 @@ function generateBoard(
       (_,i)=>group[i%group.length]
     );
 
-  for(
-    let attempt=0;
-    attempt<80;
-    attempt++
-  ){
+  for(let attempt=0;attempt<80;attempt++){
 
     board=Array(count).fill(null);
 
-    const order=
-      shuffleArray([...pairIds]);
+    const order=shuffleArray([...pairIds]);
 
     let success=true;
 
@@ -1971,11 +2048,7 @@ function buildBoard(){
 
   for(let r=0;r<rows;r++){
 
-    for(
-      let c=0;
-      c<cols;
-      c+=2
-    ){
+    for(let c=0;c<cols;c+=2){
 
       const id=group[k%group.length];
 
@@ -1987,9 +2060,9 @@ function buildBoard(){
   }
 }
 
-/* =====================================
-   게임판 반응형 크기
-===================================== */
+/* ====================================
+   게임판 자동 크기
+==================================== */
 
 function fitBoard(){
 
@@ -2024,12 +2097,11 @@ function fitBoard(){
 
   const root=$("board");
 
-  root.style.setProperty(
-    "--cols",cols
-  );
+  root.style.setProperty("--cols",cols);
 
   root.style.setProperty(
-    "--gap",gap+"px"
+    "--gap",
+    gap+"px"
   );
 
   root.style.setProperty(
@@ -2038,15 +2110,16 @@ function fitBoard(){
   );
 
   root.style.setProperty(
-    "--ratio",tileRatio
+    "--ratio",
+    tileRatio
   );
 }
 
 window.addEventListener("resize",fitBoard);
 
-/* =====================================
+/* ====================================
    연결선 애니메이션
-===================================== */
+==================================== */
 
 function clearRoute(){
   $("route").replaceChildren();
@@ -2134,9 +2207,9 @@ function drawRoute(path){
   );
 }
 
-/* =====================================
-   게임 화면 그리기
-===================================== */
+/* ====================================
+   게임 화면 출력
+==================================== */
 
 function render(){
 
@@ -2225,9 +2298,9 @@ function render(){
   fitBoard();
 }
 
-/* =====================================
+/* ====================================
    패 선택
-===================================== */
+==================================== */
 
 function pickTile(i){
 
@@ -2267,9 +2340,7 @@ function pickTile(i){
 
     playSound("wrong");
 
-    message(
-      "연결할 수 없는 패입니다."
-    );
+    message("연결할 수 없는 패입니다.");
 
     render();
     return;
@@ -2294,11 +2365,8 @@ function pickTile(i){
 
     clearRoute();
 
-    if(
-      board.every(
-        v=>v===null
-      )
-    ){
+    if(board.every(v=>v===null)){
+
       finishGame(true);
       return;
     }
@@ -2314,13 +2382,11 @@ function pickTile(i){
   },340);
 }
 
-/* =====================================
+/* ====================================
    패 섞기
-===================================== */
+==================================== */
 
-function shuffleTiles(
-  automatic=false
-){
+function shuffleTiles(automatic=false){
 
   if(
     paused||
@@ -2389,9 +2455,9 @@ function shuffleTiles(
   render();
 }
 
-/* =====================================
+/* ====================================
    힌트
-===================================== */
+==================================== */
 
 function showHint(){
 
@@ -2421,10 +2487,7 @@ function showHint(){
   selected=null;
   hints=pair;
 
-  score=Math.max(
-    0,
-    score-30
-  );
+  score=Math.max(0,score-30);
 
   playSound("hint");
 
@@ -2435,9 +2498,9 @@ function showHint(){
   render();
 }
 
-/* =====================================
+/* ====================================
    기록 저장
-===================================== */
+==================================== */
 
 function recordKey(){
 
@@ -2505,9 +2568,9 @@ function saveRecord(){
   updateBest();
 }
 
-/* =====================================
+/* ====================================
    팝업 제어
-===================================== */
+==================================== */
 
 let primaryAction=null;
 let secondaryAction=null;
@@ -2557,11 +2620,10 @@ $("dialogSecondary").onclick=()=>{
   if(action)action();
 };
 
-/* =====================================
+/* ====================================
    게임 방법
-
-   4번 항목 삭제 완료
-===================================== */
+   4번 항목 삭제 유지
+==================================== */
 
 $("howBtn").onclick=()=>{
 
@@ -2577,9 +2639,9 @@ $("howBtn").onclick=()=>{
   );
 };
 
-/* =====================================
+/* ====================================
    게임 종료
-===================================== */
+==================================== */
 
 function finishGame(won){
 
@@ -2627,9 +2689,9 @@ function finishGame(won){
   }
 }
 
-/* =====================================
+/* ====================================
    일시정지
-===================================== */
+==================================== */
 
 function pauseGame(){
 
@@ -2665,15 +2727,14 @@ function resumeGame(){
 
   paused=false;
 
-  $("pauseBtn").textContent=
-    "일시정지";
+  $("pauseBtn").textContent="일시정지";
 
   render();
 }
 
-/* =====================================
+/* ====================================
    새 게임
-===================================== */
+==================================== */
 
 function newGame(){
 
@@ -2706,8 +2767,7 @@ function newGame(){
   finished=false;
   busy=false;
 
-  $("pauseBtn").textContent=
-    "일시정지";
+  $("pauseBtn").textContent="일시정지";
 
   buildBoard();
 
@@ -2742,14 +2802,12 @@ function newGame(){
   },1000);
 }
 
-/* =====================================
-   게임 버튼 이벤트
-===================================== */
+/* ====================================
+   게임 버튼
+==================================== */
 
 $("startBtn").onclick=openGame;
-
 $("homeBtn").onclick=openHome;
-
 $("hintBtn").onclick=showHint;
 
 $("shuffleBtn").onclick=()=>{
@@ -2757,7 +2815,6 @@ $("shuffleBtn").onclick=()=>{
 };
 
 $("pauseBtn").onclick=pauseGame;
-
 $("restartBtn").onclick=newGame;
 
 /* 효과음 */
@@ -2792,8 +2849,7 @@ $("recordBtn").onclick=()=>{
 
     paused=true;
 
-    $("pauseBtn").textContent=
-      "계속하기";
+    $("pauseBtn").textContent="계속하기";
 
     render();
   }
@@ -2822,9 +2878,9 @@ $("recordBtn").onclick=()=>{
   );
 };
 
-/* =====================================
-   게임 패 이미지 비율
-===================================== */
+/* ====================================
+   타일 이미지 비율
+==================================== */
 
 const sample=new Image();
 
@@ -2845,9 +2901,9 @@ sample.onload=()=>{
 
 sample.src=imagePath(1);
 
-/* =====================================
-   초기 실행
-===================================== */
+/* ====================================
+   실행
+==================================== */
 
 buildHome();
 openHome();
